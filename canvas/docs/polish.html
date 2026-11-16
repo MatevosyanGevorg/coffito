@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Coffito · Доводка анимаций и футера</title>
+  <link rel="stylesheet" href="../engine/reader.css">
+  <script defer src="../engine/links.js"></script>
+  <style>
+    .document { max-width: 1160px; }
+    .compare { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+    figure { margin: 0; }
+    figcaption { margin-top: 7px; color: #bbbcc4; font-size: 13px; }
+    details { margin-top: 14px; }
+    @media(max-width: 560px) { .compare { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<article class="document">
+  <h1>Доводка движения Coffito</h1>
+  <p>Заставка на главной начинается с коричневого фона. Через 900 мс проявляется зерно. Оно поднимается к месту знака в шапке, пока появляются надпись Coffito, заголовок, текст и фотография. Глубокая ссылка сразу открывает нужный блок.</p>
+  <p><a href="../../index.html" data-artifact="site">Открыть витрину</a> · <a href="https://deltacafes.com/en" target="_blank" rel="noopener">Референс Delta Cafés</a></p>
+  <div class="compare">
+    <figure><img src="../media/polish-after-intro-1440.jpg" alt="Зерно в центре коричневого экрана"><figcaption>Зерно проявляется в центре</figcaption></figure>
+    <figure><img src="../media/polish-after-intro-flight-1440.jpg" alt="Зерно поднимается, на фоне проявляется первый экран"><figcaption>Переход к первому экрану</figcaption></figure>
+  </div>
+  <h2>Что изменилось</h2>
+  <ul>
+    <li>Секции главной, каталог, карточки и футер проявляются по мере появления в окне. Карточки каталога мягко меняют положение при фильтрации.</li>
+    <li>У фотографий в коллаже открылись подписи. Кадр немного отклоняется за курсором. На сенсорном экране подпись открывается касанием. За фотографиями плавно двигаются кривые.</li>
+    <li>Упаковки во вкусовом профиле меняют расположение, масштаб и наклон с постепенным замедлением. Ссылка и название рекомендации обновляются вместе, кнопка занимает постоянную ширину.</li>
+    <li>Убрали подчёркивания и горизонтальные разделители у текста. Футер собрали в группы на полупрозрачной панели поверх статичной фотографии. Ссылки слегка смещаются при наведении.</li>
+  </ul>
+  <figure><img src="../media/polish-after-story-1440.jpg" loading="lazy" alt="Коллаж Coffito с подписью на фотографии и линиями на фоне"><figcaption>Открытая подпись и кривые в фотоистории</figcaption></figure>
+  <h2>Кадры до и после</h2>
+  <h3>Вкусовой профиль · 1440 px</h3>
+  <div class="compare">
+    <figure><img src="../media/polish-before-profile-1440.jpg" loading="lazy" alt="Вкусовой профиль до правок"><figcaption>До правок</figcaption></figure>
+    <figure><img src="../media/polish-after-profile-1440.jpg" loading="lazy" alt="Вкусовой профиль после правок"><figcaption>После правок</figcaption></figure>
+  </div>
+  <h3>Вкусовой профиль · 390 px</h3>
+  <div class="compare">
+    <figure><img src="../media/polish-before-profile-390.jpg" loading="lazy" alt="Вкусовой профиль до правок"><figcaption>До правок</figcaption></figure>
+    <figure><img src="../media/polish-after-profile-390.jpg" loading="lazy" alt="Вкусовой профиль после правок"><figcaption>После правок</figcaption></figure>
+  </div>
+  <h3>Футер · 1440 px</h3>
+  <div class="compare">
+    <figure><img src="../media/polish-before-footer-1440.jpg" loading="lazy" alt="Футер до правок"><figcaption>До правок</figcaption></figure>
+    <figure><img src="../media/polish-after-footer-1440.jpg" loading="lazy" alt="Футер после правок"><figcaption>После правок</figcaption></figure>
+  </div>
+  <h3>Футер · 390 px</h3>
+  <div class="compare">
+    <figure><img src="../media/polish-before-footer-390.jpg" loading="lazy" alt="Футер до правок"><figcaption>До правок</figcaption></figure>
+    <figure><img src="../media/polish-after-footer-390.jpg" loading="lazy" alt="Футер после правок"><figcaption>После правок</figcaption></figure>
+  </div>
+  <h2>Проверка</h2>
+  <p>Прогнали сайт без сети в Chrome при 1440 и 390 px и при 320 px с уменьшенным движением. Проверили перезагрузку, ход зерна к шапке, подписи мышью, касанием и с клавиатуры, промежуточный масштаб при прокрутке профиля, быстрый выбор обжарки, ссылки футера и сохранение фильтра при возврате из карточки.</p>
+  <p>Фоновый кадр футера сделан во встроенном ImageGen. <a href="../media/coffito-footer.jpg">Открыть фотографию кофейных холмов</a>.</p>
+  <details><summary>Промпт для фотографии</summary><pre>Use case photorealistic-natural. Static extra wide cinematic landscape photograph for the background of the closing footer of the fictional Coffito coffee brand website. View across misty coffee-growing hills from the edge of a grove at dusk, with recognizable dark green glossy coffee shrubs framing the foreground bottom and sides; curves of rows in the midground; layered softly receding warm olive ridges and a mellow cream-brown hazy sky. Restrained film tonality, earthy espresso brown and dark olive instead of bright greens, a little warm light entering from the upper right. Text and a translucent dark brown navigation panel will be placed over the middle and bottom, so those areas should be broad soft tones with texture kept low. The photo itself contains no writing, no people, no logos, no building, and no graphical panels. Original editorial photography, realistic plants and light. Horizontal 3:2 with a crop-safe center for wide website placement.</pre></details>
+</article>
+</body>
+</html>

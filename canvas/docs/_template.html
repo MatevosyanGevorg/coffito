@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Название материала</title>
+<link rel="stylesheet" href="../engine/reader.css">
+<script defer src="../engine/links.js"></script>
+</head>
+<body>
+<!--
+  Шаблон документа канваса. Скопируйте файл под новым именем (латиницей: brief.html, voice-0312.html)
+  и зарегистрируйте его в canvas-data.js → artifacts: { "id": { "title": "…", "kind": "…", "file": "docs/имя.html" } }.
+  Для голосовых и переписки добавьте класс voice: <article class="document voice"> — текст станет крупнее.
+-->
+<article class="document">
+<span class="doc-kind">Документ</span>
+<p class="source-path">Откуда материал: файл, чат, голосовое и дата</p>
+<h1>Название материала</h1>
+<p>Абзац текста.</p>
+<h2>Подзаголовок</h2>
+<ul>
+<li>Пункт списка</li>
+</ul>
+<blockquote><p>Цитата дословно.</p></blockquote>
+<div class="table-wrap"><table>
+<tr><th>Столбец</th><th>Столбец</th></tr>
+<tr><td>Ячейка</td><td>Ячейка</td></tr>
+</table></div>
+<pre><code>Задача агенту или код</code></pre>
+<p><a href="#" data-artifact="id-другого-материала">Ссылка на другой материал канваса</a></p>
+<img src="../media/картинка.webp" alt="Подпись">
+</article>
+</body>
+</html>

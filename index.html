@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Познакомься с Coffito и найди свой вкус: какао и орех, ягоды и цветы, цитрус и чай.">
+  <meta name="theme-color" content="#2d1d15">
+  <title>Coffito · Кофе на твой вкус</title>
+  <link rel="icon" href="./canvas/media/coffito-fold.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./site/site.css">
+  <script>
+    const coffitoNavigation = performance.getEntriesByType('navigation')[0]?.type;
+    let coffitoOpeningSeen = false;
+    try { coffitoOpeningSeen = sessionStorage.getItem('coffito-opening') === 'seen'; } catch {}
+    if ((!location.hash || location.hash === '#top') && !matchMedia('(prefers-reduced-motion: reduce)').matches &&
+        coffitoNavigation !== 'back_forward' && (coffitoNavigation === 'reload' || !coffitoOpeningSeen)) {
+      document.documentElement.classList.add('intro-active');
+      document.documentElement.classList.add('intro-played');
+      try { sessionStorage.setItem('coffito-opening', 'seen'); } catch {}
+      window.setTimeout(() => document.documentElement.classList.remove('intro-active', 'intro-opening'), 4000);
+    }
+  </script>
+  <script defer src="./site/site.js"></script>
+  <script defer src="./site/entrance.js"></script>
+  <script defer src="./site/cart.js"></script>
+  <script defer src="./site/motion.js"></script>
+</head>
+<body class="page-home">
+  <div class="site-intro" aria-hidden="true"><img src="./canvas/media/coffito-fold.svg" width="120" height="120" alt=""></div>
+  <a class="skip" href="#main">К содержанию</a>
+  <div class="site-page">
+    <header class="header" id="top">
+  <div class="container header-inner">
+    <button class="menu-trigger" type="button" aria-haspopup="dialog" aria-controls="site-menu"><span class="burger" aria-hidden="true"></span> Меню</button>
+    <a class="brand" href="./index.html" aria-label="Coffito — главная"><img src="./canvas/media/coffito-fold.svg" alt="" width="34" height="34"><span aria-hidden="true">Coffito</span></a>
+    <button class="cart-trigger" type="button" aria-label="Корзина" aria-haspopup="dialog" aria-controls="site-cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 9h18l-2.2 10.5H5.2L3 9ZM8 9l3-5m5 5-3-5m-3 9v3m4-3v3"/></svg><span class="cart-badge" hidden aria-hidden="true">0</span></button>
+  </div>
+</header>
+    <main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero-inner">
+      <div class="hero-copy"><h1 id="hero-title">Твоё утро.<br><em>Твой вкус.</em></h1><p>Какао, ягоды или цитрус — у каждого утра свой характер. Найди его в чашке Coffito.</p>
+      <div class="hero-actions"><a class="button button-cream" href="./coffee/index.html">Смотреть кофе</a><a class="hero-taste-link" href="#profile">Найти свой вкус</a></div></div>
+      <div class="hero-collection" aria-label="Три вкуса Coffito">
+        <a class="hero-pack hero-pack--oat" href="./coffee/cacao/index.html" aria-label="Какао и орех"><img class="bag bag-oat" src="./canvas/media/coffito-oat.webp" width="425" height="693" alt="" loading="eager"><span>Какао · фундук</span></a><a class="hero-pack hero-pack--clay" href="./coffee/berries/index.html" aria-label="Ягоды и цветы"><img class="bag bag-clay" src="./canvas/media/coffito-clay.webp" width="425" height="693" alt="" loading="eager"><span>Смородина · жасмин</span></a><a class="hero-pack hero-pack--olive" href="./coffee/citrus/index.html" aria-label="Цитрус и чай"><img class="bag bag-olive" src="./canvas/media/coffito-olive.webp" width="425" height="693" alt="" loading="eager"><span>Апельсин · чёрный чай</span></a>
+      </div>
+    </div>
+    <svg class="section-wave section-wave--rail" aria-hidden="true" focusable="false" viewBox="0 0 1200 80" preserveAspectRatio="none"><path fill="currentColor" d="M0 38 Q48 43 84 31 T161 35 T247 27 T339 37 T418 32 T513 52 T601 43 T686 33 T772 39 T860 24 T961 35 T1049 28 T1131 41 Q1164 49 1200 38 V80 H0Z"/></svg>
+  </section>
+  <section class="rail" aria-label="Линейка Coffito">
+    <div class="rail-window" role="region" aria-label="Упаковки Coffito, горизонтальная лента" tabindex="0" data-reveal><div class="rail-track"><div class="rail-group">
+    <a class="rail-tile tone-oat" href="./coffee/cacao/index.html" style="--tile-color:#d3a879">
+      <img class="bag bag-oat" src="./canvas/media/coffito-oat.webp" width="425" height="693" alt="" loading="lazy"><span>Какао и орех</span>
+    </a>
+    <a class="rail-tile tone-clay" href="./coffee/berries/index.html" style="--tile-color:#a45134">
+      <img class="bag bag-clay" src="./canvas/media/coffito-clay.webp" width="425" height="693" alt="" loading="lazy"><span>Ягоды и цветы</span>
+    </a>
+    <a class="rail-tile tone-olive" href="./coffee/citrus/index.html" style="--tile-color:#626042">
+      <img class="bag bag-olive" src="./canvas/media/coffito-olive.webp" width="425" height="693" alt="" loading="lazy"><span>Цитрус и чай</span>
+    </a>
+  </div><div class="rail-group" aria-hidden="true">
+    <a class="rail-tile tone-oat" href="./coffee/cacao/index.html" tabindex="-1" style="--tile-color:#d3a879">
+      <img class="bag bag-oat" src="./canvas/media/coffito-oat.webp" width="425" height="693" alt="" loading="lazy"><span>Какао и орех</span>
+    </a>
+    <a class="rail-tile tone-clay" href="./coffee/berries/index.html" tabindex="-1" style="--tile-color:#a45134">
+      <img class="bag bag-clay" src="./canvas/media/coffito-clay.webp" width="425" height="693" alt="" loading="lazy"><span>Ягоды и цветы</span>
+    </a>
+    <a class="rail-tile tone-olive" href="./coffee/citrus/index.html" tabindex="-1" style="--tile-color:#626042">
+      <img class="bag bag-olive" src="./canvas/media/coffito-olive.webp" width="425" height="693" alt="" loading="lazy"><span>Цитрус и чай</span>
+    </a>
+  </div><div class="rail-group" aria-hidden="true">
+    <a class="rail-tile tone-oat" href="./coffee/cacao/index.html" tabindex="-1" style="--tile-color:#d3a879">
+      <img class="bag bag-oat" src="./canvas/media/coffito-oat.webp" width="425" height="693" alt="" loading="lazy"><span>Какао и орех</span>
+    </a>
+    <a class="rail-tile tone-clay" href="./coffee/berries/index.html" tabindex="-1" style="--tile-color:#a45134">
+      <img class="bag bag-clay" src="./canvas/media/coffito-clay.webp" width="425" height="693" alt="" loading="lazy"><span>Ягоды и цветы</span>
+    </a>
+    <a class="rail-tile tone-olive" href="./coffee/citrus/index.html" tabindex="-1" style="--tile-color:#626042">
+      <img class="bag bag-olive" src="./canvas/media/coffito-olive.webp" width="425" height="693" alt="" loading="lazy"><span>Цитрус и чай</span>
+    </a>
+  </div></div></div>
+  </section>
+  <section class="story" id="story" aria-labelledby="story-title">
+    <div class="container">
+      <h2 id="story-title" data-reveal>От зерна<br>к чашке</h2>
+      <div class="story-collage">
+        <svg class="story-lines" viewBox="0 0 1200 680" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <g><path d="M-80 341C97 96 270 135 475 255S827 642 1278 113"/><path d="M-78 550C138 632 300 182 553 124S940 144 1297 475"/></g>
+          <g><path d="M82-42C358 14 138 539 493 574S1056 434 1275 598"/><path d="M1118-54C966 73 979 332 815 481S427 813 176 550"/></g>
+        </svg>
+        <p data-reveal>У каждой чашки свой путь. Обжарка меняет характер зерна, а помол, вода и время решают, каким этот характер будет в чашке. Coffito предлагает три отправные точки для своих экспериментов.</p>
+        <figure class="story-photo photo-sorting" data-reveal style="--reveal-order:0">
+          <div class="story-surface">
+            <button class="story-card" type="button" aria-label="Зелёное зерно" aria-expanded="false" aria-controls="caption-sorting"><img src="./canvas/media/coffito-story-sorting.jpg" width="512" height="512" loading="lazy" alt=""></button>
+            <figcaption class="story-caption" id="caption-sorting"><strong>Зелёное зерно</strong><span>Вкус начинается задолго до обжарки.</span></figcaption>
+          </div>
+        </figure>
+        <figure class="story-photo photo-roaster" data-reveal style="--reveal-order:1">
+          <div class="story-surface">
+            <button class="story-card" type="button" aria-label="В ростере" aria-expanded="false" aria-controls="caption-roaster"><img src="./canvas/media/coffito-story-roaster.jpg" width="512" height="512" loading="lazy" alt=""></button>
+            <figcaption class="story-caption" id="caption-roaster"><strong>В ростере</strong><span>Время и температура меняют аромат зерна.</span></figcaption>
+          </div>
+        </figure>
+        <figure class="story-photo photo-beans" data-reveal style="--reveal-order:2">
+          <div class="story-surface">
+            <button class="story-card" type="button" aria-label="После обжарки" aria-expanded="false" aria-controls="caption-beans"><img src="./canvas/media/coffito-story-beans.jpg" width="512" height="512" loading="lazy" alt=""></button>
+            <figcaption class="story-caption" id="caption-beans"><strong>После обжарки</strong><span>Тепло высвобождает ароматы, которые мы узнаём в чашке.</span></figcaption>
+          </div>
+        </figure>
+        <figure class="story-photo photo-scales" data-reveal style="--reveal-order:0">
+          <div class="story-surface">
+            <button class="story-card" type="button" aria-label="Точный вес" aria-expanded="false" aria-controls="caption-scales"><img src="./canvas/media/coffito-story-scales.jpg" width="512" height="512" loading="lazy" alt=""></button>
+            <figcaption class="story-caption" id="caption-scales"><strong>Точный вес</strong><span>Одна и та же пропорция помогает повторить удачную чашку.</span></figcaption>
+          </div>
+        </figure>
+        <figure class="story-photo photo-grounds" data-reveal style="--reveal-order:1">
+          <div class="story-surface">
+            <button class="story-card" type="button" aria-label="Помол для эспрессо" aria-expanded="false" aria-controls="caption-grounds"><img src="./canvas/media/coffito-story-grounds.jpg" width="512" height="512" loading="lazy" alt=""></button>
+            <figcaption class="story-caption" id="caption-grounds"><strong>Помол для эспрессо</strong><span>Мелкий помол замедляет прохождение воды.</span></figcaption>
+          </div>
+        </figure>
+        <figure class="story-photo photo-cup" data-reveal style="--reveal-order:2">
+          <div class="story-surface">
+            <button class="story-card" type="button" aria-label="Первая чашка" aria-expanded="false" aria-controls="caption-cup"><img src="./canvas/media/coffito-story-cup.jpg" width="512" height="512" loading="lazy" alt=""></button>
+            <figcaption class="story-caption" id="caption-cup"><strong>Первая чашка</strong><span>Попробуй кофе сразу и после небольшого остывания.</span></figcaption>
+          </div>
+        </figure>
+      </div>
+    </div>
+  </section>
+  <section class="journey" id="brew" aria-labelledby="journey-title">
+    <div class="journey-stage">
+      <svg class="section-wave section-wave--top" aria-hidden="true" focusable="false" viewBox="0 0 1200 80" preserveAspectRatio="none"><path fill="currentColor" d="M0 38 Q48 43 84 31 T161 35 T247 27 T339 37 T418 32 T513 52 T601 43 T686 33 T772 39 T860 24 T961 35 T1049 28 T1131 41 Q1164 49 1200 38 V80 H0Z"/></svg>
+      <div class="container journey-head" data-reveal><h2 id="journey-title">Из чего складывается <em>вкус</em></h2></div>
+      <div class="journey-window" role="region" aria-label="Этапы, которые влияют на вкус кофе" tabindex="0">
+        <div class="journey-track"><article class="journey-card">
+          <img src="./canvas/media/coffito-story-sorting.jpg" width="512" height="512" alt="" decoding="async">
+          <div class="journey-copy"><h3>Зерно</h3><p>У каждого зерна свой характер. В чашке он может прозвучать как орех, смородина или апельсиновая цедра.</p></div>
+        </article><article class="journey-card">
+          <img src="./canvas/media/coffito-story-roaster.jpg" width="512" height="512" alt="" decoding="async">
+          <div class="journey-copy"><h3>Обжарка</h3><p>Светлая обжарка подчёркивает ягодные и цветочные ноты. Тёмная даёт более плотный вкус с оттенками какао.</p></div>
+        </article><article class="journey-card">
+          <img src="./canvas/media/coffito-story-beans.jpg" width="512" height="512" alt="" decoding="async">
+          <div class="journey-copy"><h3>Свежесть</h3><p>Целые зёрна дольше сохраняют аромат. Попробуй смолоть ровно столько, сколько нужно для одной чашки.</p></div>
+        </article><article class="journey-card">
+          <img src="./canvas/media/coffito-story-grounds.jpg" width="512" height="512" alt="" decoding="async">
+          <div class="journey-copy"><h3>Помол</h3><p>Для эспрессо нужен мелкий помол. Для френч-пресса — крупный, чтобы напиток легче отделялся от гущи.</p></div>
+        </article><article class="journey-card">
+          <img src="./canvas/media/coffito-workshop.jpg" width="512" height="512" alt="" decoding="async">
+          <div class="journey-copy"><h3>Вода</h3><p>Вкус воды чувствуется и в кофе. Для начала попробуй свежую фильтрованную воду и сравни две чашки с одной пропорцией.</p></div>
+        </article><article class="journey-card">
+          <img src="./canvas/media/coffito-pour.jpg" width="512" height="512" alt="" decoding="async">
+          <div class="journey-copy"><h3>Пропорции</h3><p>Соотношение кофе и воды меняет насыщенность чашки. Для воронки можно начать с 15 г кофе на 250 мл воды.</p><a class="text-link" href="./coffee/berries/index.html#recipe">Рассчитать пропорции</a></div>
+        </article><article class="journey-card">
+          <img src="./canvas/media/coffito-story-cup.jpg" width="512" height="512" alt="" decoding="async">
+          <div class="journey-copy"><h3>Послевкусие</h3><p>Попробуй кофе сразу и чуть позже. Когда чашка остывает, проще различить сладость, кислотность и аромат.</p><a class="text-link" href="#profile">Подобрать вкус</a></div>
+        </article></div>
+      </div>
+      <svg class="section-wave section-wave--bottom" aria-hidden="true" focusable="false" viewBox="0 0 1200 80" preserveAspectRatio="none"><path fill="currentColor" d="M0 38 Q48 43 84 31 T161 35 T247 27 T339 37 T418 32 T513 52 T601 43 T686 33 T772 39 T860 24 T961 35 T1049 28 T1131 41 Q1164 49 1200 38 V80 H0Z"/></svg>
+    </div>
+  </section>
+  <section class="reviews" id="reviews" aria-labelledby="reviews-title">
+    <div class="container reviews-grid">
+      <div class="reviews-copy" data-reveal>
+        <h2 id="reviews-title">Кофе глазами<br><em>других</em></h2>
+        <div class="reviews-actions">
+          <a class="button button-cream" href="./coffee/index.html">Смотреть кофе</a>
+        </div>
+      </div>
+      <div class="reviews-lanes" id="reviews-lanes" role="region" aria-label="Лента отзывов" tabindex="0">
+        <div class="reviews-lane reviews-lane--up"><div class="reviews-track"><div class="reviews-group">
+    <figure class="review-card"><span class="review-quote" aria-hidden="true">“</span><blockquote>В эспрессо сначала чувствуется какао, а потом остаётся вкус фундука. С молоком получается мягче, почти как горячий шоколад.</blockquote><figcaption>Какао и орех</figcaption></figure>
+    <figure class="review-card"><span class="review-quote" aria-hidden="true">“</span><blockquote>Первые пару глотков напомнили чёрную смородину. Жасмин появился, когда чашка немного остыла.</blockquote><figcaption>Ягоды и цветы</figcaption></figure>
+    <figure class="review-card"><span class="review-quote" aria-hidden="true">“</span><blockquote>Заварила в воронке. Сначала яркая апельсиновая цедра, через пару минут вкус становится терпким.</blockquote><figcaption>Цитрус и чай</figcaption></figure>
+    <figure class="review-card"><span class="review-quote" aria-hidden="true">“</span><blockquote>Из трёх вкусов для капучино выбрала этот. Даже с молоком легко узнать какао.</blockquote><figcaption>Какао и орех</figcaption></figure>
+  </div><div class="reviews-group" aria-hidden="true">
+    <figure class="review-card"><span class="review-quote" aria-hidden="true">“</span><blockquote>В эспрессо сначала чувствуется какао, а потом остаётся вкус фундука. С молоком получается мягче, почти как горячий шоколад.</blockquote><figcaption>Какао и орех</figcaption></figure>
+    <figure class="review-card"><span class="review-quote" aria-hidden="true">“</span><blockquote>Первые пару глотков напомнили чёрную смородину. Жасмин появился, когда чашка немного остыла.</blockquote><figcaption>Ягоды и цветы</figcaption></figure>
+    <figure class="review-card"><span class="review-quote" aria-hidden="true">“</span><blockquote>Заварила в воронке. Сначала яркая апельсиновая цедра, через пару минут вкус становится терпким.</blockquote><figcaption>Цитрус и чай</figcaption></figure>
+    <figure class="review-card"><span class="review-quote" aria-hidden="true">“</span><blockquote>Из трёх вкусов для капучино выбрала этот. Даже с молоком легко узнать какао.</blockquote><figcaption>Какао и орех</figcaption></figure>
+  </div></div></div>
+        <div class="reviews-lane reviews-lane--down"><div class="reviews-track"><div class="reviews-group">
+    <figure class="review-card"><span class="review-quote" aria-hidden="true">“</span><blockquote>Во френч-прессе апельсин стал мягче, зато в конце отчётливо чувствуется чёрный чай.</blockquote><figcaption>Цитрус и чай</figcaption></figure>
+    <figure class="review-card"><span class="review-quote" aria-hidden="true">“</span><blockquote>Попробовал в гейзерной кофеварке. Вкус плотный, а после глотка остаётся приятная ореховая сухость.</blockquote><figcaption>Какао и орех</figcaption></figure>
+    <figure class="review-card"><span class="review-quote" aria-hidden="true">“</span><blockquote>Завариваю в воронке. Кофе получается лёгким, с заметной кислинкой. Мне больше всего нравится без молока.</blockquote><figcaption>Ягоды и цветы</figcaption></figure>
+    <figure class="review-card"><span class="review-quote" aria-hidden="true">“</span><blockquote>Пила и горячим, и уже почти холодным. В остывшей чашке чайная нота заметнее всего.</blockquote><figcaption>Цитрус и чай</figcaption></figure>
+  </div><div class="reviews-group" aria-hidden="true">
+    <figure class="review-card"><span class="review-quote" aria-hidden="true">“</span><blockquote>Во френч-прессе апельсин стал мягче, зато в конце отчётливо чувствуется чёрный чай.</blockquote><figcaption>Цитрус и чай</figcaption></figure>
+    <figure class="review-card"><span class="review-quote" aria-hidden="true">“</span><blockquote>Попробовал в гейзерной кофеварке. Вкус плотный, а после глотка остаётся приятная ореховая сухость.</blockquote><figcaption>Какао и орех</figcaption></figure>
+    <figure class="review-card"><span class="review-quote" aria-hidden="true">“</span><blockquote>Завариваю в воронке. Кофе получается лёгким, с заметной кислинкой. Мне больше всего нравится без молока.</blockquote><figcaption>Ягоды и цветы</figcaption></figure>
+    <figure class="review-card"><span class="review-quote" aria-hidden="true">“</span><blockquote>Пила и горячим, и уже почти холодным. В остывшей чашке чайная нота заметнее всего.</blockquote><figcaption>Цитрус и чай</figcaption></figure>
+  </div></div></div>
+        <div class="reviews-lane reviews-lane--across"><div class="reviews-track"><div class="reviews-group">
+    <figure class="review-card"><span class="review-quote" aria-hidden="true">“</span><blockquote>В эспрессо сначала чувствуется какао, а потом остаётся вкус фундука. С молоком получается мягче, почти как горячий шоколад.</blockquote><figcaption>Какао и орех</figcaption></figure>
+    <figure class="review-card"><span class="review-quote" aria-hidden="true">“</span><blockquote>Во френч-прессе апельсин стал мягче, зато в конце отчётливо чувствуется чёрный чай.</blockquote><figcaption>Цитрус и чай</figcaption></figure>
+    <figure class="review-card"><span class="review-quote" aria-hidden="true">“</span><blockquote>Первые пару глотков напомнили чёрную смородину. Жасмин появился, когда чашка немного остыла.</blockquote><figcaption>Ягоды и цветы</figcaption></figure>
+    <figure class="review-card"><span class="review-quote" aria-hidden="true">“</span><blockquote>Попробовал в гейзерной кофеварке. Вкус плотный, а после глотка остаётся приятная ореховая сухость.</blockquote><figcaption>Какао и орех</figcaption></figure>
+    <figure class="review-card"><span class="review-quote" aria-hidden="true">“</span><blockquote>Заварила в воронке. Сначала яркая апельсиновая цедра, через пару минут вкус становится терпким.</blockquote><figcaption>Цитрус и чай</figcaption></figure>
+    <figure class="review-card"><span class="review-quote" aria-hidden="true">“</span><blockquote>Завариваю в воронке. Кофе получается лёгким, с заметной кислинкой. Мне больше всего нравится без молока.</blockquote><figcaption>Ягоды и цветы</figcaption></figure>
+    <figure class="review-card"><span class="review-quote" aria-hidden="true">“</span><blockquote>Из трёх вкусов для капучино выбрала этот. Даже с молоком легко узнать какао.</blockquote><figcaption>Какао и орех</figcaption></figure>
+    <figure class="review-card"><span class="review-quote" aria-hidden="true">“</span><blockquote>Пила и горячим, и уже почти холодным. В остывшей чашке чайная нота заметнее всего.</blockquote><figcaption>Цитрус и чай</figcaption></figure>
+  </div><div class="reviews-group" aria-hidden="true">
+    <figure class="review-card"><span class="review-quote" aria-hidden="true">“</span><blockquote>В эспрессо сначала чувствуется какао, а потом остаётся вкус фундука. С молоком получается мягче, почти как горячий шоколад.</blockquote><figcaption>Какао и орех</figcaption></figure>
+    <figure class="review-card"><span class="review-quote" aria-hidden="true">“</span><blockquote>Во френч-прессе апельсин стал мягче, зато в конце отчётливо чувствуется чёрный чай.</blockquote><figcaption>Цитрус и чай</figcaption></figure>
+    <figure class="review-card"><span class="review-quote" aria-hidden="true">“</span><blockquote>Первые пару глотков напомнили чёрную смородину. Жасмин появился, когда чашка немного остыла.</blockquote><figcaption>Ягоды и цветы</figcaption></figure>
+    <figure class="review-card"><span class="review-quote" aria-hidden="true">“</span><blockquote>Попробовал в гейзерной кофеварке. Вкус плотный, а после глотка остаётся приятная ореховая сухость.</blockquote><figcaption>Какао и орех</figcaption></figure>
+    <figure class="review-card"><span class="review-quote" aria-hidden="true">“</span><blockquote>Заварила в воронке. Сначала яркая апельсиновая цедра, через пару минут вкус становится терпким.</blockquote><figcaption>Цитрус и чай</figcaption></figure>
+    <figure class="review-card"><span class="review-quote" aria-hidden="true">“</span><blockquote>Завариваю в воронке. Кофе получается лёгким, с заметной кислинкой. Мне больше всего нравится без молока.</blockquote><figcaption>Ягоды и цветы</figcaption></figure>
+    <figure class="review-card"><span class="review-quote" aria-hidden="true">“</span><blockquote>Из трёх вкусов для капучино выбрала этот. Даже с молоком легко узнать какао.</blockquote><figcaption>Какао и орех</figcaption></figure>
+    <figure class="review-card"><span class="review-quote" aria-hidden="true">“</span><blockquote>Пила и горячим, и уже почти холодным. В остывшей чашке чайная нота заметнее всего.</blockquote><figcaption>Цитрус и чай</figcaption></figure>
+  </div></div></div>
+      </div>
+    </div>
+    <svg class="section-wave section-wave--reviews" aria-hidden="true" focusable="false" viewBox="0 0 1200 80" preserveAspectRatio="none"><path fill="currentColor" d="M0 38 Q48 43 84 31 T161 35 T247 27 T339 37 T418 32 T513 52 T601 43 T686 33 T772 39 T860 24 T961 35 T1049 28 T1131 41 Q1164 49 1200 38 V80 H0Z"/></svg>
+  </section>
+  <section class="profile" id="profile" aria-labelledby="profile-title">
+    <div class="profile-sticky">
+      <div class="profile-art" aria-hidden="true"><div class="profile-bag"><img class="bag bag-oat" src="./canvas/media/coffito-oat.webp" width="425" height="693" alt="" loading="lazy"></div><div class="profile-bag"><img class="bag bag-clay" src="./canvas/media/coffito-clay.webp" width="425" height="693" alt="" loading="lazy"></div><div class="profile-bag"><img class="bag bag-olive" src="./canvas/media/coffito-olive.webp" width="425" height="693" alt="" loading="lazy"></div><div class="profile-bag"><img class="bag bag-oat" src="./canvas/media/coffito-oat.webp" width="425" height="693" alt="" loading="lazy"></div><div class="profile-bag"><img class="bag bag-clay" src="./canvas/media/coffito-clay.webp" width="425" height="693" alt="" loading="lazy"></div><div class="profile-bag"><img class="bag bag-olive" src="./canvas/media/coffito-olive.webp" width="425" height="693" alt="" loading="lazy"></div><div class="profile-bag"><img class="bag bag-oat" src="./canvas/media/coffito-oat.webp" width="425" height="693" alt="" loading="lazy"></div><div class="profile-bag"><img class="bag bag-clay" src="./canvas/media/coffito-clay.webp" width="425" height="693" alt="" loading="lazy"></div></div>
+      <div class="profile-copy" data-reveal>
+        <h2 id="profile-title">Какой у тебя<br>кофейный вкус?</h2>
+        <p>Выбери, чего хочется от чашки.</p>
+        <div class="taste-picker" data-taste-picker>
+          <div class="range-control" style="--range-progress:0%">
+    <span class="range-track" aria-hidden="true"></span><input type="range" class="taste-range" min="0" max="2" step="1" value="0" aria-label="Характер кофе" aria-valuetext="Мягкий и плотный">
+  </div>
+          <div class="taste-positions" aria-hidden="true"><span class="selected">Плотный</span><span>Ягодный</span><span>Свежий</span></div>
+          <a class="taste-result tone-oat" href="./coffee/cacao/index.html">
+            <span class="taste-pack"><span class="taste-pack-layer is-current"><img class="bag bag-oat" src="./canvas/media/coffito-oat.webp" width="425" height="693" alt="" loading="eager"></span><span class="taste-pack-layer"><img class="bag bag-clay" src="./canvas/media/coffito-clay.webp" width="425" height="693" alt="" loading="eager"></span><span class="taste-pack-layer"><img class="bag bag-olive" src="./canvas/media/coffito-olive.webp" width="425" height="693" alt="" loading="eager"></span></span>
+            <span class="taste-lines"><strong data-taste-name>Какао и орех</strong><span data-taste-notes>Какао · фундук</span><small>Посмотреть кофе</small></span>
+          </a>
+          <script type="application/json" data-taste-config>[{"name":"Какао и орех","notes":"Какао · фундук","mood":"Мягкий и плотный","tone":"oat","href":"./coffee/cacao/index.html"},{"name":"Ягоды и цветы","notes":"Смородина · жасмин","mood":"Ягодный и лёгкий","tone":"clay","href":"./coffee/berries/index.html"},{"name":"Цитрус и чай","notes":"Апельсин · чёрный чай","mood":"Свежий и терпкий","tone":"olive","href":"./coffee/citrus/index.html"}]</script>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+    <footer class="footer footer--wave">
+  <div class="footer-background" style="--footer-edge: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201200%2080%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20fill%3D%22currentColor%22%20d%3D%22M0%2038%20Q48%2043%2084%2031%20T161%2035%20T247%2027%20T339%2037%20T418%2032%20T513%2052%20T601%2043%20T686%2033%20T772%2039%20T860%2024%20T961%2035%20T1049%2028%20T1131%2041%20Q1164%2049%201200%2038%20V80%20H0Z%22%2F%3E%3C%2Fsvg%3E')">
+    <img class="footer-photo" src="./canvas/media/coffito-footer.jpg" width="1536" height="1024" loading="lazy" alt="">
+  </div>
+  <div class="container footer-inner">
+    <div class="footer-panel" data-reveal>
+      <div class="footer-brand-wrap"><a class="brand brand-footer" href="./index.html" aria-label="Coffito — главная"><img src="./canvas/media/coffito-fold.svg" alt="" width="34" height="34"><span aria-hidden="true">Coffito</span></a></div>
+      <nav class="footer-nav" aria-label="Разделы Coffito">
+        <div class="footer-group">
+          <h2>Бренд</h2>
+          <a href="#story">О Coffito</a>
+          <a href="#brew">Из чего складывается вкус</a>
+          <a href="#reviews">Отзывы</a>
+          <a href="#profile">Найти свой вкус</a>
+        </div>
+        <div class="footer-group">
+          <h2>Линейка</h2>
+          <a href="./coffee/index.html">Весь кофе</a>
+          <a href="./coffee/cacao/index.html">Какао и орех</a>
+          <a href="./coffee/berries/index.html">Ягоды и цветы</a>
+          <a href="./coffee/citrus/index.html">Цитрус и чай</a>
+        </div>
+      </nav>
+    </div>
+  </div>
+</footer>
+  </div>
+  <button class="back-top" type="button" aria-label="Вернуться наверх"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
+  <dialog class="nav-panel" id="site-menu" aria-labelledby="menu-title">
+  <div class="nav-head"><h2 id="menu-title">Меню</h2><button type="button" class="icon-button nav-close" aria-label="Закрыть меню">×</button></div>
+  <nav aria-label="Основная навигация">
+    <a href="./index.html" style="--i:0" aria-current="page"><span>Главная</span><small aria-hidden="true">01</small></a>
+    <a href="./coffee/index.html" style="--i:1"><span>Весь кофе</span><small aria-hidden="true">02</small></a>
+    <a href="#story" style="--i:2"><span>О Coffito</span><small aria-hidden="true">03</small></a>
+    <a href="#profile" style="--i:3"><span>Найти свой вкус</span><small aria-hidden="true">04</small></a>
+  </nav>
+  <a href="#profile" class="button button-dark nav-cta">Подобрать кофе</a>
+</dialog>
+  <dialog class="cart-panel" id="site-cart" aria-labelledby="cart-title">
+    <div class="cart-head"><h2 id="cart-title">Корзина</h2><button class="icon-button cart-close" type="button" aria-label="Закрыть корзину">×</button></div>
+    <div class="cart-empty" data-cart-empty><span class="cart-empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 9h18l-2.2 10.5H5.2L3 9ZM8 9l3-5m5 5-3-5m-3 9v3m4-3v3"/></svg></span><p id="cart-empty-message">Корзина пока пуста.</p><a class="button button-dark" href="./coffee/index.html" aria-describedby="cart-empty-message">Выбрать кофе</a></div>
+    <ul class="cart-items" data-cart-items hidden></ul>
+    <div class="cart-summary" data-cart-summary hidden>
+      <p>Всего упаковок <strong data-cart-total>0</strong></p>
+      <button class="button button-dark cart-continue" type="button">Продолжить просмотр</button>
+      <button class="cart-clear" type="button">Очистить корзину</button>
+    </div>
+  </dialog>
+  <span class="sr-only" role="status" data-cart-status></span>
+  <aside class="cart-toast" popover="manual" aria-label="Уведомление корзины" hidden>
+    <div class="cart-toast-copy"><strong>Добавлено в корзину</strong><p data-toast-item></p></div>
+    <button class="button button-dark cart-toast-open" type="button" aria-haspopup="dialog" aria-controls="site-cart">Открыть корзину</button>
+    <button class="cart-toast-close" type="button" aria-label="Закрыть уведомление">×</button>
+  </aside>
+  <template id="cart-item"><li class="cart-item">
+    <a class="cart-item-photo" data-cart-photo><img alt="" width="425" height="693"></a>
+    <div>
+      <a class="cart-item-name" data-cart-name></a><p class="cart-item-meta" data-cart-meta></p>
+      <div class="cart-row-actions">
+        <div class="quantity" role="group"><button type="button" data-cart-action="minus">−</button><span data-cart-quantity></span><button type="button" data-cart-action="plus">+</button></div>
+        <button type="button" class="cart-remove" data-cart-action="remove" title="Убрать из корзины"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 10.5v6m4-6v6"/></svg></button>
+      </div>
+    </div>
+  </li></template>
+  <script type="application/json" id="cart-catalog">[{"slug":"cacao","name":"Какао и орех","tone":"oat","notes":"Какао · фундук","image":"./canvas/media/coffito-oat.webp","href":"./coffee/cacao/index.html"},{"slug":"berries","name":"Ягоды и цветы","tone":"clay","notes":"Смородина · жасмин","image":"./canvas/media/coffito-clay.webp","href":"./coffee/berries/index.html"},{"slug":"citrus","name":"Цитрус и чай","tone":"olive","notes":"Апельсин · чёрный чай","image":"./canvas/media/coffito-olive.webp","href":"./coffee/citrus/index.html"}]</script>
+</body>
+</html>

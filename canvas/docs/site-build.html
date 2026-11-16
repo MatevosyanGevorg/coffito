@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Coffito · Сборка витрины</title>
+  <link rel="stylesheet" href="../engine/reader.css">
+  <script defer src="../engine/links.js"></script>
+</head>
+<body>
+<article class="document">
+  <h1>Рабочая витрина Coffito</h1>
+  <p>Главная, каталог и три карточки открываются с диска. На каждой странице используется выбранный знак «Складка». Вкусы, описания и рецепты составлены для вымышленной линейки.</p>
+  <p><a href="../../index.html" data-artifact="site">Открыть витрину</a> · <a href="../../coffee/index.html">Открыть каталог</a></p>
+  <p>Для локального просмотра по HTTP из папки проекта можно запустить <code>node site/serve.mjs</code>. При неизвестном адресе эта версия показывает страницу с выходом в каталог.</p>
+  <h2>Движение на главной</h2>
+  <ul>
+    <li>Лента из трёх упаковок непрерывно движется сразу под первым экраном. При уменьшенном движении есть обычная горизонтальная прокрутка.</li>
+    <li>Шесть фотографий проявляются по очереди вокруг истории. В блоке вкуса упаковки сначала расходятся, затем увеличиваются.</li>
+    <li>На компьютере наведение в области струи двигает полосы статичного снимка. На телефоне остаётся сам кадр.</li>
+    <li>Меню открывается слева на компьютере и сверху на телефоне. Пункты появляются с задержкой. Настройка уменьшенного движения убирает выезды, параллакс и отклик струи.</li>
+  </ul>
+  <p>Точный профиль движения Delta не измеряли. У Coffito собственные интервалы и смещения, основанные на наблюдаемой последовательности сцен.</p>
+  <h2>Предметные кадры</h2>
+  <p>Во встроенном ImageGen сделали шесть кадров о пути кофе, фотографию налива и три упаковки с прозрачным фоном. В галерее канваса можно открыть каждый кадр.</p>
+  <details><summary>Промпт для шести кадров истории</summary><pre>Use case photorealistic-natural. One clean 3:2 horizontal contact sheet of SIX original editorial still-life photographs for fictional Coffito coffee brand, exact regular 3 columns by 2 rows grid, edge-to-edge, no gutters, no borders, no text. Each tile is a visually complete separate 3:2 photograph with centered subject and consistent restrained café documentary art direction. TOP LEFT close-up of fingers selecting green coffee beans on unbleached linen. TOP CENTER old metal coffee roaster and warm grazing light, no person. TOP RIGHT small enamel tray holding a handful of roasted beans on worn chestnut wood. BOTTOM LEFT hands measuring coffee on a small brass scale. BOTTOM CENTER grounds in a stainless steel portafilter on dark walnut. BOTTOM RIGHT a softly lit ceramic cup held in two hands in front of a workshop window. Distinct objects and angles in each photo, photo-real candid photography, deep warm espresso brown, crema ivory, a little dark olive, radiant window light. Real hands with correct anatomy. Clean edges across each of exactly six straight rectangular panels. No copy, no lettering, no other brand, no graphic treatment.</pre></details>
+  <details><summary>Промпт для налива</summary><pre>Use case photorealistic-natural. A wide 3:2 dark high-end coffee editorial photograph of rich black coffee flowing from a tilted clear glass coffee server into a low, thick handmade cream ceramic cup. Dark warm brown seamless background and dark tabletop, rich espresso color with indigo-free natural shadows. Strong architectural light from upper right, dense but clear silhouetted contours and amber highlights inside the narrow lit coffee stream, detailed ceramics. Product setup at center, entirely in frame. The server is at the upper right, cup at lower center, with at least a palm of black-brown space between the server's spout and the cup. One distinctly visible, bright amber stream in that gap, mostly vertical near the horizontal center of the image. Espresso pour with realistic surface tension. No water splash outside cup. No text, logos, motion trails, hands, people, other dishes or extra objects.</pre></details>
+  <details><summary>Промпт для упаковок</summary><pre>Use case product-mockup. Make one wide 3:2 transparent PNG with three separate full-height photographic coffee pouch product cutouts arranged equally, all three fully visible with generous transparent gaps. Reference image supplies the exact three Coffito pouches, approximate exact shape and material, front labels, and colors. Left to right: oat craft paper with dark brown ink, terracotta with pale cream ink, deep olive with pale cream ink. Copy the centered upright oval bean with thin S cut and spelled Coffito wordmark C-o-f-f-i-t-o faithfully. Keep the three matching matte tactile bags straight standing and front facing, all aligned at same height, and subtle real folds. Each bag should occupy at most its third with full separations for cropping drawn by code. Actual transparent background, transparent gaps and edges, no floor, no contact shadow, no backdrop, no props, no extra text. Do not make a new package design.</pre></details>
+</article>
+</body>
+</html>

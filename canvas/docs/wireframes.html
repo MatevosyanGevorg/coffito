@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Coffito · Каркасы витрины</title>
+  <link rel="stylesheet" href="board.css">
+  <style>
+    body { max-width: 1180px; margin: 0 auto; padding-inline: clamp(16px, 4vw, 48px); }
+    .map { flex-wrap: wrap; }
+    .map a, .phone a { color: inherit; text-underline-offset: 3px; }
+    .phone a.btn.pr { color: #fff; }
+    .cell { scroll-margin-top: 20px; }
+    .cell:focus { outline: none; }
+    .cell:target .phone, .cell:focus-visible .phone { outline: 2px solid var(--ink); outline-offset: 3px; }
+    .screen-head { display: flex; align-items: center; justify-content: space-between; padding: 0 21px 8px 0; border-bottom: 1px solid var(--line); margin-bottom: 8px; flex-shrink: 0; }
+    .screen-head a:first-child { font-weight: 700; }
+    .screen-head a { font-size: 11px; }
+    .screen-scroll { flex: 1; min-height: 0; overflow: auto; scrollbar-width: thin; }
+    .phone h3 { font-size: 13px; }
+    .screen-block { display: grid; gap: 7px; margin: 0; padding: 10px 1px; border-bottom: 1px dashed var(--line); }
+    .screen-block:first-child { padding-top: 3px; }
+    .screen-block:last-child { border-bottom: 0; }
+    .photo { position: relative; min-height: var(--height); }
+    .photo .wlabel { padding: 3px 5px; text-align: center; }
+    .rail { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 5px; }
+    .rail a { min-width: 0; font-size: 10px; }
+    .rail span { display: block; }
+    .filters { display: flex; gap: 4px; flex-wrap: wrap; }
+    .filters button { cursor: pointer; }
+    .gcard { text-decoration: none; }
+    .gcard:hover, .gcard:focus-visible { outline: 1px solid var(--ink); }
+    .gcard[hidden] { display: none; }
+    .details div { padding: 7px 0; border-top: 1px solid var(--line); }
+    .details dt { font-size: 11px; color: var(--mut); }
+    .details dd { font-size: 12px; }
+    .full { padding-inline: 12px; }
+    .menu-body { padding: 8px 0 15px; }
+    .menu-body nav { display: grid; gap: 7px; margin-top: 13px; }
+    .menu-body nav a { display: flex; justify-content: space-between; align-items: center; padding: 8px; background: var(--block); }
+    .menu-underlay { flex: 1; position: relative; padding-top: 24px; border-top: 1px solid var(--line); background: var(--block2); }
+    .notes { padding-left: 20px; margin-top: 10px; }
+    .notes li + li { margin-top: 5px; }
+  </style>
+</head>
+<body>
+  <h1>Coffito · Каркасы витрины</h1>
+  <p class="sub">Русскоязычная витрина. Порядок сцен и выкладка упаковок опираются на Delta, раскрытие меню — на Apocalypse. Серые блоки показывают порядок и назначение элементов.</p>
+  <div class="princ"><span>Лента сразу за первым экраном</span><span>Упаковка ведёт к карточке кофе</span><span>Подбор вкуса на главной</span></div>
+  <div class="legend"><div><span class="dot" style="background:var(--f1)">1</span> От знакомства к выбору кофе</div></div>
+  <nav class="map" aria-label="Основной маршрут">
+    <a class="node" href="#home">Главная</a><span class="arr" aria-hidden="true">→</span>
+    <a class="node" href="#catalog">Каталог</a><span class="arr" aria-hidden="true">→</span>
+    <a class="node" href="#coffee-card">Карточка кофе</a>
+  </nav>
+  <section aria-labelledby="main-frames">
+    <h2 id="main-frames">Три страницы витрины</h2>
+    <p>Кнопки и позиции ведут между каркасами. Названия вкусов приведены для примера.</p>
+    <div class="row">
+      <article class="cell" id="home" aria-label="Главная" tabindex="-1">
+        <div class="phone"><div class="flows"><span class="dot" style="background:var(--f1)" aria-label="Маршрут выбора кофе">1</span></div>
+          <div class="screen-head"><a href="#home">Coffito</a><a href="#menu" data-open-menu>Меню</a></div>
+          <div class="screen-scroll" tabindex="0" aria-label="Прокручиваемая главная">
+            <section class="screen-block">
+              <div class="photo" style="--height:94px"><div class="work"><span class="wlabel">Главный кадр</span></div></div>
+              <h3>Кофе Coffito</h3>
+              <div class="stack" aria-hidden="true"><div class="txt"></div><div class="txt" style="width:67%"></div></div>
+              <a class="btn pr" href="#catalog">Смотреть кофе</a>
+            </section>
+            <section class="screen-block" aria-label="Лента упаковок">
+              <h3>Линейка</h3>
+              <div class="rail"><a href="#coffee-card" data-coffee="cocoa" ><div class="photo" style="--height:49px"><div class="work"><span class="wlabel">Пачка</span></div></div><span>Какао и орех</span></a><a href="#coffee-card" data-coffee="berry" ><div class="photo" style="--height:49px"><div class="work"><span class="wlabel">Пачка</span></div></div><span>Ягоды и цветы</span></a><a href="#coffee-card" data-coffee="citrus" ><div class="photo" style="--height:49px"><div class="work"><span class="wlabel">Пачка</span></div></div><span>Цитрус и чай</span></a></div>
+            </section>
+            <section class="screen-block" id="story">
+              <h3>История Coffito</h3>
+              <div class="photo" style="--height:61px"><div class="work"><span class="wlabel">Коллаж фотографий</span></div></div>
+              <div class="stack" aria-hidden="true"><div class="txt"></div><div class="txt" style="width:67%"></div></div>
+            </section>
+            <section class="screen-block">
+              <h3>Приготовление</h3>
+              <div class="photo" style="--height:58px"><div class="work"><span class="wlabel">Крупный план налива</span></div></div>
+              <div class="stack" aria-hidden="true"><div class="txt"></div><div class="txt" style="width:67%"></div></div>
+            </section>
+            <section class="screen-block" id="profile">
+              <h3>Найти свой вкус</h3>
+              <div class="photo" style="--height:53px"><div class="work"><span class="wlabel">Упаковки вокруг текста</span></div></div>
+              <a href="#coffee-card" data-coffee="cocoa" class="btn">Какао и орех</a><a href="#coffee-card" data-coffee="berry" class="btn">Ягоды и цветы</a><a href="#coffee-card" data-coffee="citrus" class="btn">Цитрус и чай</a>
+              <a href="#catalog" class="small">Весь кофе</a>
+            </section>
+          </div>
+        </div>
+        <div class="cap"><h3 class="t">H · Главная</h3><p class="d">Лента идёт сразу за первым экраном. История, приготовление и профиль ниже по странице.</p><p class="d">Экран прокручивается внутри рамки.</p></div>
+      </article>
+      <article class="cell" id="catalog" aria-label="Каталог" tabindex="-1">
+        <div class="phone"><div class="flows"><span class="dot" style="background:var(--f1)" aria-label="Маршрут выбора кофе">1</span></div>
+          <div class="screen-head"><a href="#home">Coffito</a><a href="#menu" data-open-menu>Меню</a></div>
+          <div class="screen-scroll" tabindex="0" aria-label="Прокручиваемый каталог">
+            <section class="screen-block">
+              <h3>Весь кофе</h3>
+              <div class="filters" aria-label="Фильтр по обжарке">
+                <button class="chip on" type="button" data-filter="all" aria-pressed="true">Все</button>
+                <button class="chip" type="button" data-filter="cocoa" aria-pressed="false">Тёмная</button>
+                <button class="chip" type="button" data-filter="berry" aria-pressed="false">Светлая</button>
+                <button class="chip" type="button" data-filter="citrus" aria-pressed="false">Средняя</button>
+              </div>
+              <div class="grid" id="catalog-items">
+                <a href="#coffee-card" data-coffee="cocoa" class="gcard"><div class="thumb" aria-hidden="true"></div><div class="gb"><div class="gn">Какао и орех</div><div class="gm">Какао · фундук</div></div></a>
+                <a href="#coffee-card" data-coffee="berry" class="gcard"><div class="thumb" aria-hidden="true"></div><div class="gb"><div class="gn">Ягоды и цветы</div><div class="gm">Смородина · жасмин</div></div></a>
+                <a href="#coffee-card" data-coffee="citrus" class="gcard"><div class="thumb" aria-hidden="true"></div><div class="gb"><div class="gn">Цитрус и чай</div><div class="gm">Апельсин · чёрный чай</div></div></a>
+              </div>
+            </section>
+          </div>
+        </div>
+        <div class="cap"><h3 class="t">C · Каталог</h3><p class="d">Пачки и вкусовые ноты считываются в сетке. Категории обжарки показаны как пробный фильтр.</p></div>
+      </article>
+      <article class="cell" id="coffee-card" aria-label="Карточка кофе" tabindex="-1">
+        <div class="phone"><div class="flows"><span class="dot" style="background:var(--f1)" aria-label="Маршрут выбора кофе">1</span></div>
+          <div class="screen-head"><a href="#home">Coffito</a><a href="#menu" data-open-menu>Меню</a></div>
+          <div class="screen-scroll" tabindex="0" aria-label="Прокручиваемая карточка кофе">
+            <section class="screen-block">
+              <a href="#catalog" class="small">← Весь кофе</a>
+              <div class="photo" style="--height:172px"><div class="work"><span class="wlabel">Фотография упаковки</span></div></div>
+              <h3 id="coffee-name">Какао и орех</h3>
+              <dl class="details">
+                <div><dt>Вкусовые ноты</dt><dd id="coffee-taste">Какао · фундук</dd></div>
+                <div><dt>Обжарка</dt><dd id="coffee-roast">Тёмная</dd></div>
+                <div><dt>Как приготовить</dt><dd id="coffee-brew">Эспрессо или гейзерная кофеварка</dd></div>
+              </dl>
+            </section>
+          </div>
+        </div>
+        <div class="cap"><h3 class="t">D · Карточка кофе</h3><p class="d">Вверху упаковка, ниже профиль, обжарка и способ приготовления выбранного кофе.</p></div>
+      </article>
+    </div>
+  </section>
+  <section aria-labelledby="additional-frames">
+    <h2 id="additional-frames">Меню и запасные маршруты</h2>
+    <div class="row">
+      <article class="cell" id="menu" aria-label="Открытое меню" tabindex="-1">
+        <div class="phone"><div class="flows"><span class="dot" style="background:var(--f1)" aria-label="Маршрут выбора кофе">1</span></div>
+          <div class="menu-body">
+            <a class="small" href="#home" id="close-menu">Закрыть меню</a>
+            <nav aria-label="Разделы витрины">
+              <a href="#home"><strong>Главная</strong><small>01</small></a>
+              <a href="#catalog"><strong>Кофе</strong><small>02</small></a>
+              <a href="#story"><strong>О бренде</strong><small>03</small></a>
+              <a href="#profile"><strong>Найти свой вкус</strong><small>04</small></a>
+            </nav>
+          </div>
+          <div class="menu-underlay" aria-hidden="true"><div class="photo" style="--height:160px"><div class="work"><span class="wlabel">Текущая страница</span></div></div></div>
+        </div>
+        <div class="cap"><h3 class="t">M · Открытое меню</h3><p class="d">На телефоне панель раскрывается сверху. На широком экране она располагается у левого края.</p></div>
+      </article>
+      <article class="cell" id="empty" aria-label="Каталог без совпадений" tabindex="-1">
+        <div class="phone"><div class="flows"><span class="dot" style="background:var(--f1)" aria-label="Маршрут выбора кофе">1</span></div>
+          <div class="screen-head"><a href="#home">Coffito</a><a href="#menu" data-open-menu>Меню</a></div>
+          <div class="center">
+            <h3>Ничего не нашли</h3>
+            <p class="small">Попробуйте другой фильтр.</p>
+            <a class="btn pr full" href="#catalog" data-reset>Сбросить фильтр</a>
+          </div>
+        </div>
+        <div class="cap"><h3 class="t">С–0 · Каталог без совпадений</h3><p class="d">Если ни одна позиция не подходит под фильтр, можно одним действием вернуть всю линейку.</p></div>
+      </article>
+      <article class="cell" id="missing" aria-label="Кофе не найден" tabindex="-1">
+        <div class="phone"><div class="flows"><span class="dot" style="background:var(--f1)" aria-label="Маршрут выбора кофе">1</span></div>
+          <div class="screen-head"><a href="#home">Coffito</a><a href="#menu" data-open-menu>Меню</a></div>
+          <div class="center">
+            <h3>Такого кофе нет в каталоге</h3>
+            <a class="btn pr full" href="#catalog" data-reset>Весь кофе</a>
+          </div>
+        </div>
+        <div class="cap"><h3 class="t">D–0 · Кофе не найден</h3><p class="d">Если посетитель открыл несуществующую карточку, ссылка возвращает к актуальному каталогу.</p></div>
+      </article>
+    </div>
+  </section>
+  <section aria-labelledby="rules">
+    <h2 id="rules">Правила переходов</h2>
+    <ul class="notes">
+      <li>Лента, каталог и профиль открывают одну и ту же карточку выбранного кофе. В готовой витрине у каждой позиции будет свой адрес.</li>
+      <li>При возврате из карточки сохраняется фильтр каталога. Сброс возвращает все позиции.</li>
+      <li>«Закрыть меню» возвращает на экран, откуда его открыли. «О бренде» и «Найти свой вкус» ведут в соответствующие блоки на главной.</li>
+      <li>Эффекты прокрутки дополняют сцены. Основные переходы доступны через обычные ссылки.</li>
+    </ul>
+  </section>
+  <script>
+    const coffees = [
+      {
+        "id": "cocoa",
+        "title": "Какао и орех",
+        "taste": "Какао · фундук",
+        "roast": "Тёмная",
+        "brew": "Эспрессо или гейзерная кофеварка"
+      },
+      {
+        "id": "berry",
+        "title": "Ягоды и цветы",
+        "taste": "Смородина · жасмин",
+        "roast": "Светлая",
+        "brew": "Воронка или фильтр-кофеварка"
+      },
+      {
+        "id": "citrus",
+        "title": "Цитрус и чай",
+        "taste": "Апельсин · чёрный чай",
+        "roast": "Средняя",
+        "brew": "Воронка или френч-пресс"
+      }
+    ];
+    const catalogItems = document.querySelectorAll('#catalog-items [data-coffee]');
+    const filters = document.querySelectorAll('[data-filter]');
+    const closeMenu = document.querySelector('#close-menu');
+
+    function filterCatalog(value) {
+      filters.forEach(button => {
+        const selected = button.dataset.filter === value;
+        button.classList.toggle('on', selected);
+        button.setAttribute('aria-pressed', selected);
+      });
+      catalogItems.forEach(item => {
+        item.hidden = value !== 'all' && item.dataset.coffee !== value;
+      });
+    }
+
+    document.querySelectorAll('[data-coffee]').forEach(link => {
+      link.addEventListener('click', () => {
+        const coffee = coffees.find(item => item.id === link.dataset.coffee);
+        document.querySelector('#coffee-name').textContent = coffee.title;
+        document.querySelector('#coffee-taste').textContent = coffee.taste;
+        document.querySelector('#coffee-roast').textContent = coffee.roast;
+        document.querySelector('#coffee-brew').textContent = coffee.brew;
+      });
+    });
+
+    filters.forEach(button => {
+      button.addEventListener('click', () => filterCatalog(button.dataset.filter));
+    });
+
+    document.querySelectorAll('[data-reset]').forEach(link => {
+      link.addEventListener('click', () => filterCatalog('all'));
+    });
+
+    document.querySelectorAll('[data-open-menu]').forEach(link => {
+      link.addEventListener('click', () => {
+        closeMenu.hash = link.closest('.cell').id;
+      });
+    });
+  </script>
+</body>
+</html>

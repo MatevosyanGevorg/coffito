@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coffito · Визуальное направление</title>
+  <link rel="stylesheet" href="studio.css">
+  <script defer src="studio.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">К содержанию</a>
+  <header class="header" id="top">
+    <div class="shell header-inner">
+      <a class="wordmark" href="#top" aria-label="Coffito · к началу">
+        <img src="../media/coffito-fold.svg" width="31" height="31" alt="">
+        <span aria-hidden="true">Coffito</span>
+      </a>
+      <button class="menu-button" type="button" aria-haspopup="dialog" aria-controls="navigation">
+        Меню <span class="menu-lines" aria-hidden="true"></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="hero-photo" src="../media/coffito-cup-v1.jpg" width="1536" height="1024" alt="Эспрессо в тёмной керамической чашке" fetchpriority="high">
+      <div class="shell hero-inner">
+        <div class="hero-copy">
+          <h1 id="hero-title">Кофе на<br>твой вкус</h1>
+          <p>От мягкого какао и фундука до ярких ягод и цитруса. Найди кофе, который хочется заварить снова.</p>
+          <a class="button button-cream" href="#coffee">Смотреть кофе <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="coffee shell" id="coffee" aria-labelledby="coffee-title">
+      <div class="coffee-heading">
+        <h2 id="coffee-title">Линейка Coffito</h2>
+        <div class="filters" role="group" aria-label="Фильтр по обжарке">
+          <button type="button" data-filter="all" aria-pressed="true">Вся линейка</button>
+          <button type="button" data-filter="dark" aria-pressed="false">Тёмная</button>
+          <button type="button" data-filter="light" aria-pressed="false">Светлая</button>
+          <button type="button" data-filter="medium" aria-pressed="false">Средняя</button>
+        </div>
+      </div>
+      <p class="sr-only" id="filter-status" role="status"></p>
+      <div class="coffee-grid">
+        <article class="coffee-card" data-roast="dark">
+          <button class="product" type="button" data-coffee="cocoa" aria-haspopup="dialog">
+            <span class="pack pack-oat" aria-hidden="true"></span>
+            <span class="product-label">
+              <span><span class="product-name">Какао и орех</span><span class="product-meta">Тёмная обжарка · фундук</span></span>
+              <span class="product-arrow" aria-hidden="true">↗</span>
+            </span>
+          </button>
+        </article>
+        <article class="coffee-card" data-roast="light">
+          <button class="product" type="button" data-coffee="berry" aria-haspopup="dialog">
+            <span class="pack pack-clay" aria-hidden="true"></span>
+            <span class="product-label">
+              <span><span class="product-name">Ягоды и цветы</span><span class="product-meta">Светлая обжарка · жасмин</span></span>
+              <span class="product-arrow" aria-hidden="true">↗</span>
+            </span>
+          </button>
+        </article>
+        <article class="coffee-card" data-roast="medium">
+          <button class="product" type="button" data-coffee="citrus" aria-haspopup="dialog">
+            <span class="pack pack-olive" aria-hidden="true"></span>
+            <span class="product-label">
+              <span><span class="product-name">Цитрус и чай</span><span class="product-meta">Средняя обжарка · апельсин</span></span>
+              <span class="product-arrow" aria-hidden="true">↗</span>
+            </span>
+          </button>
+        </article>
+      </div>
+    </section>
+
+    <section class="system" id="style" aria-labelledby="style-title">
+      <div class="shell system-inner">
+        <h2 id="style-title">Палитра и шрифты</h2>
+        <ul class="palette" aria-label="Основные цвета">
+          <li class="swatch swatch-espresso">Эспрессо <code>#2D1D15</code></li>
+          <li class="swatch swatch-cream">Кремовый <code>#F6E7D0</code></li>
+          <li class="swatch swatch-clay">Терракота <code>#9F4E33</code></li>
+          <li class="swatch swatch-olive">Олива <code>#585437</code></li>
+        </ul>
+        <div class="types">
+          <div>
+            <span class="type-label">Cormorant Garamond · заголовки</span>
+            <p class="type-display">От зерна к чашке</p>
+          </div>
+          <div>
+            <span class="type-label">Onest · тексты и навигация</span>
+            <p class="type-body">Яркий апельсин, мягкая сладость и послевкусие чёрного чая.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="navigation" id="navigation" aria-labelledby="navigation-title">
+    <form method="dialog" class="dialog-head">
+      <span id="navigation-title">Coffito</span>
+      <button class="close-button" type="submit" aria-label="Закрыть меню">×</button>
+    </form>
+    <nav aria-label="Разделы пробного экрана">
+      <a href="#top">Главная <span aria-hidden="true">01</span></a>
+      <a href="#coffee">Весь кофе <span aria-hidden="true">02</span></a>
+      <a href="#style">Палитра и шрифты <span aria-hidden="true">03</span></a>
+    </nav>
+  </dialog>
+
+  <dialog class="detail" id="detail" aria-labelledby="detail-title">
+    <form method="dialog" class="dialog-head">
+      <span>Кофе Coffito</span>
+      <button class="close-button" type="submit" aria-label="Закрыть карточку">×</button>
+    </form>
+    <div class="detail-content">
+      <div class="pack pack-oat" id="detail-image" role="img" aria-label="Упаковка кофе"></div>
+      <div class="detail-copy">
+        <h2 id="detail-title">Какао и орех</h2>
+        <dl>
+          <dt>Обжарка</dt><dd id="detail-roast">Тёмная</dd>
+          <dt>Вкусовые ноты</dt><dd id="detail-notes">Какао и фундук</dd>
+          <dt>Способ приготовления</dt><dd id="detail-brew">Эспрессо или гейзерная кофеварка</dd>
+        </dl>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Coffito · Линейка и заваривание</title>
+  <link rel="stylesheet" href="../engine/reader.css">
+  <script defer src="../engine/links.js"></script>
+</head>
+<body>
+<article class="document">
+  <h1>Сравнение вкусов и пропорции для чашки</h1>
+  <p>На этом этапе убрали декоративные стрелки и добавили калькулятор и сравнение. В следующей итерации вернули непрерывную ленту и обновили навигацию. <a href="cart-and-motion.html" data-artifact="cart-and-motion">Посмотреть правки</a>.</p>
+  <p><a href="../../coffee/berries/index.html#recipe">Рассчитать пропорции в карточке кофе</a> · <a href="../../coffee/index.html#compare">Сравнить вкусы</a> · <a href="../../coffee/cacao/index.html#flavour">Карточка «Какао и орех»</a></p>
+  <ul>
+    <li>В калькуляторе на главной есть воронка, френч-пресс и эспрессо. Для фильтра и пресса настраивается количество воды. Для эспрессо настраивается доза молотого кофе и рассчитывается ориентир по весу напитка.</li>
+    <li>Сравнение показывает ноты, кислотность, плотность и сладость всех трёх вкусов. Переключатель меняет критерии на способ, помол, время и температуру. Фильтр по обжарке восстанавливается при возврате из карточки.</li>
+    <li>В каждой карточке появились описание послевкусия, условная шкала и фотография вкусовых ассоциаций. Калькулятор стартует с подходящего способа для выбранного кофе.</li>
+  </ul>
+  <h2>Референсы интерфейса</h2>
+  <ul>
+    <li>Отклик ползунка и заметное изменение значения. <a href="https://uiarc.dev/">Arc UI</a> · <a href="https://useplanes.com/components/physical-knob">Planes Physical Knob</a></li>
+    <li>Горизонтальная реакция на прокрутку и ручное перетаскивание. <a href="https://componentry.dev/docs">Componentry, Velocity Scroll</a> · <a href="https://www.obsidianui.dev/">ObsidianUI, Draggable Marquee</a></li>
+    <li>Компактные переключатели и мягкое обновление содержимого. <a href="https://skecher-ui.com/docs">Skecher UI, Velocity Tabs</a> · <a href="https://www.spaceui.one/">Space UI, Interactions</a></li>
+  </ul>
+  <h2>Рецепты и фотографии</h2>
+  <p>Пропорции показаны как отправная точка. Для воронки взяли 15 г на 250 мл, для френч-пресса использовали пропорцию Coffito в 16 г на 250 мл, для эспрессо взяли весовое соотношение 1:2. <a href="https://www.hario.co.uk/pages/brew-guides-v60-expert">Hario</a> · <a href="https://www.bodum.com/us/en/10938-01b-brazil">Bodum</a> · <a href="https://home.lamarzoccousa.com/using-espresso-brew-ratios/">La Marzocco</a></p>
+  <p>Фотографии сделаны во встроенном ImageGen. <a href="../media/coffito-workshop.jpg">Воронка</a> · <a href="../media/coffito-notes-cacao.jpg">Какао и фундук</a> · <a href="../media/coffito-notes-berries.jpg">Смородина и жасмин</a> · <a href="../media/coffito-notes-citrus.jpg">Апельсин и чай</a></p>
+  <details><summary>Промпт для калькулятора</summary><pre>Photorealistic original editorial still life photograph for Coffito's home coffee brew calculator, 4:5 portrait framing. At slightly elevated 45 degree angle, one ivory ribbed ceramic pour-over dripper and clear small coffee server, with a tiny cast-metal coffee scale beside it and a few scattered roasted beans. Everything sits on matte warm ochre stone, sharp diagonal light from a window softening into deep chocolate shadows. Fine detail of coffee paper and glazed ridges. Modern slow coffee ritual, warm cream and terracotta lights, very dark brown shadows, monochromatic understated feeling. Strong central silhouette; objects and their tactile shadows occupy the lower two-thirds. No text, logo, display digits, hands, steam trails, overlays, or watermarks.</pre></details>
+  <details><summary>Промпт для вкусовых ассоциаций</summary><pre>Photorealistic editorial still life, landscape contact sheet of three distinct full-bleed square images, exactly three columns in a single row, geometrically aligned, no gutters, borders, lettering or graphics. Each square image is a different photographic illustration of tasting notes, like Coffito's warm artisan coffee campaign. Left third: cracked cacao nibs and a few hazelnuts with brown skin on a light tan linen cloth, with warm sun and long shadows. Center third: a few blackcurrants and tiny fresh white jasmine flowers with green leaves on a muted clay-toned ceramic dish, directional window light. Right third: a curled strip of fresh orange peel with a small gathering of loose black tea leaves on a warm olive-brown ceramic piece, crisp sunlight and negative space. Keep the ingredients reasonably centered in each square, separate sets and lighting, photo-real macro surface detail, no people, cups, bags, typography, logos or watermarks.</pre></details>
+  <h2>Проверка</h2>
+  <p>Chrome без сети при 1440, 390 и 320 px. Проверены крайние значения ползунка, ввод с клавиатуры, смена способа, переход к рецепту выбранного кофе, сравнение, сохранение обжарки и лента. Режим уменьшенного движения оставляет ленту под ручным управлением.</p>
+</article>
+</body>
+</html>

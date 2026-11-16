@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Каталог Coffito. Три вкуса кофе в зёрнах.">
+  <meta name="theme-color" content="#2d1d15">
+  <title>Весь кофе · Coffito</title>
+  <link rel="icon" href="../canvas/media/coffito-fold.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../site/site.css">
+  
+  <script defer src="../site/site.js"></script>
+  <script defer src="../site/entrance.js"></script>
+  <script defer src="../site/cart.js"></script>
+  
+</head>
+<body class="page-catalog">
+  
+  <a class="skip" href="#main">К содержанию</a>
+  <div class="site-page">
+    <header class="header" id="top">
+  <div class="container header-inner">
+    <button class="menu-trigger" type="button" aria-haspopup="dialog" aria-controls="site-menu"><span class="burger" aria-hidden="true"></span> Меню</button>
+    <a class="brand" href="../index.html" aria-label="Coffito — главная"><img src="../canvas/media/coffito-fold.svg" alt="" width="34" height="34"><span aria-hidden="true">Coffito</span></a>
+    <button class="cart-trigger" type="button" aria-label="Корзина" aria-haspopup="dialog" aria-controls="site-cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 9h18l-2.2 10.5H5.2L3 9ZM8 9l3-5m5 5-3-5m-3 9v3m4-3v3"/></svg><span class="cart-badge" hidden aria-hidden="true">0</span></button>
+  </div>
+</header>
+    <main id="main" class="catalog">
+    <div class="container">
+      <header class="catalog-head" data-reveal><h1>Весь кофе</h1><p>Три вкуса Coffito. Выбирай по обжарке или по тому, что хочется почувствовать в чашке.</p></header>
+      <div class="catalog-controls" data-reveal>
+        <div class="filters" role="group" aria-label="Обжарка">
+          <button type="button" data-filter="all" aria-pressed="true">Вся линейка</button>
+          <button type="button" data-filter="dark" aria-pressed="false">Тёмная</button><button type="button" data-filter="light" aria-pressed="false">Светлая</button><button type="button" data-filter="medium" aria-pressed="false">Средняя</button>
+        </div>
+        <div class="catalog-side"><p class="result-count" role="status" aria-live="polite">3 позиции</p><a class="catalog-compare-link" data-open-comparison href="#compare">Сравнить вкусы</a></div>
+      </div>
+      <div class="catalog-grid"><article class="catalog-card" data-roast="dark" data-reveal>
+    <a href="../coffee/cacao/index.html" data-product-link>
+      <span class="product-art tone-oat"><img class="bag bag-oat" src="../canvas/media/coffito-oat.webp" width="425" height="693" alt="" loading="eager"></span>
+      <span class="product-caption"><small class="product-roast">Тёмная обжарка</small><strong>Какао и орех</strong><span>Какао · фундук</span></span>
+    </a>
+    <div class="product-purchase"><span>В зёрнах · 250 г</span><button type="button" class="button product-add" data-cart-add="cacao" aria-label="В корзину: Какао и орех"><span>В корзину</span></button></div>
+  </article>
+<article class="catalog-card" data-roast="light" data-reveal>
+    <a href="../coffee/berries/index.html" data-product-link>
+      <span class="product-art tone-clay"><img class="bag bag-clay" src="../canvas/media/coffito-clay.webp" width="425" height="693" alt="" loading="eager"></span>
+      <span class="product-caption"><small class="product-roast">Светлая обжарка</small><strong>Ягоды и цветы</strong><span>Смородина · жасмин</span></span>
+    </a>
+    <div class="product-purchase"><span>В зёрнах · 250 г</span><button type="button" class="button product-add" data-cart-add="berries" aria-label="В корзину: Ягоды и цветы"><span>В корзину</span></button></div>
+  </article>
+<article class="catalog-card" data-roast="medium" data-reveal>
+    <a href="../coffee/citrus/index.html" data-product-link>
+      <span class="product-art tone-olive"><img class="bag bag-olive" src="../canvas/media/coffito-olive.webp" width="425" height="693" alt="" loading="eager"></span>
+      <span class="product-caption"><small class="product-roast">Средняя обжарка</small><strong>Цитрус и чай</strong><span>Апельсин · чёрный чай</span></span>
+    </a>
+    <div class="product-purchase"><span>В зёрнах · 250 г</span><button type="button" class="button product-add" data-cart-add="citrus" aria-label="В корзину: Цитрус и чай"><span>В корзину</span></button></div>
+  </article></div>
+      <section class="comparison" id="compare" aria-labelledby="compare-title" data-comparison data-reveal>
+    <div class="compare-heading">
+      <div><h2 id="compare-title" tabindex="-1">Сравни три вкуса</h2><p>Как отличаются чашки в линейке Coffito.</p></div>
+      <fieldset class="brew-methods compare-switch">
+        <legend>Что сравниваем</legend>
+        <label><input type="radio" name="compare-view" value="taste" checked><span>По вкусу</span></label>
+        <label><input type="radio" name="compare-view" value="brew"><span>По завариванию</span></label>
+      </fieldset>
+    </div>
+    <div class="compare-grid">
+      <article class="compare-card tone-oat">
+          <a class="compare-name" data-product-link href="../coffee/cacao/index.html">Какао и орех</a>
+          <div data-compare-view="taste">
+            <p class="compare-notes">Какао · фундук</p>
+            <dl class="taste-metrics">
+    <div><dt>Кислотность</dt><dd><span class="meter" aria-hidden="true"><i class="filled"></i><i></i><i></i><i></i><i></i></span><span>Едва заметная</span></dd></div><div><dt>Плотность</dt><dd><span class="meter" aria-hidden="true"><i class="filled"></i><i class="filled"></i><i class="filled"></i><i class="filled"></i><i class="filled"></i></span><span>Выраженная</span></dd></div><div><dt>Сладость</dt><dd><span class="meter" aria-hidden="true"><i class="filled"></i><i class="filled"></i><i class="filled"></i><i></i><i></i></span><span>Средняя</span></dd></div>
+  </dl>
+          </div>
+          <div data-compare-view="brew" hidden>
+            <p class="compare-notes">Эспрессо</p>
+            <dl class="taste-metrics"><div><dt>Помол</dt><dd>Мелкий</dd></div><div><dt>Время</dt><dd>25–35 с</dd></div><div><dt>Температура</dt><dd>Около 93 °C</dd></div></dl>
+          </div>
+          <a class="compare-open" data-product-link href="../coffee/cacao/index.html" aria-label="Открыть «Какао и орех»">Открыть кофе</a>
+        </article>
+<article class="compare-card tone-clay">
+          <a class="compare-name" data-product-link href="../coffee/berries/index.html">Ягоды и цветы</a>
+          <div data-compare-view="taste">
+            <p class="compare-notes">Смородина · жасмин</p>
+            <dl class="taste-metrics">
+    <div><dt>Кислотность</dt><dd><span class="meter" aria-hidden="true"><i class="filled"></i><i class="filled"></i><i class="filled"></i><i class="filled"></i><i></i></span><span>Высокая</span></dd></div><div><dt>Плотность</dt><dd><span class="meter" aria-hidden="true"><i class="filled"></i><i class="filled"></i><i></i><i></i><i></i></span><span>Низкая</span></dd></div><div><dt>Сладость</dt><dd><span class="meter" aria-hidden="true"><i class="filled"></i><i class="filled"></i><i class="filled"></i><i></i><i></i></span><span>Средняя</span></dd></div>
+  </dl>
+          </div>
+          <div data-compare-view="brew" hidden>
+            <p class="compare-notes">Воронка</p>
+            <dl class="taste-metrics"><div><dt>Помол</dt><dd>Средний</dd></div><div><dt>Время</dt><dd>Около 3 мин</dd></div><div><dt>Температура</dt><dd>92–94 °C</dd></div></dl>
+          </div>
+          <a class="compare-open" data-product-link href="../coffee/berries/index.html" aria-label="Открыть «Ягоды и цветы»">Открыть кофе</a>
+        </article>
+<article class="compare-card tone-olive">
+          <a class="compare-name" data-product-link href="../coffee/citrus/index.html">Цитрус и чай</a>
+          <div data-compare-view="taste">
+            <p class="compare-notes">Апельсин · чёрный чай</p>
+            <dl class="taste-metrics">
+    <div><dt>Кислотность</dt><dd><span class="meter" aria-hidden="true"><i class="filled"></i><i class="filled"></i><i class="filled"></i><i></i><i></i></span><span>Средняя</span></dd></div><div><dt>Плотность</dt><dd><span class="meter" aria-hidden="true"><i class="filled"></i><i class="filled"></i><i class="filled"></i><i></i><i></i></span><span>Средняя</span></dd></div><div><dt>Сладость</dt><dd><span class="meter" aria-hidden="true"><i class="filled"></i><i class="filled"></i><i class="filled"></i><i class="filled"></i><i></i></span><span>Высокая</span></dd></div>
+  </dl>
+          </div>
+          <div data-compare-view="brew" hidden>
+            <p class="compare-notes">Френч-пресс</p>
+            <dl class="taste-metrics"><div><dt>Помол</dt><dd>Крупный</dd></div><div><dt>Время</dt><dd>4 мин</dd></div><div><dt>Температура</dt><dd>92–96 °C</dd></div></dl>
+          </div>
+          <a class="compare-open" data-product-link href="../coffee/citrus/index.html" aria-label="Открыть «Цитрус и чай»">Открыть кофе</a>
+        </article>
+    </div>
+  </section>
+    </div>
+  </main>
+    <footer class="footer">
+  <div class="footer-background">
+    <img class="footer-photo" src="../canvas/media/coffito-footer.jpg" width="1536" height="1024" loading="lazy" alt="">
+  </div>
+  <div class="container footer-inner">
+    <div class="footer-panel" data-reveal>
+      <div class="footer-brand-wrap"><a class="brand brand-footer" href="../index.html" aria-label="Coffito — главная"><img src="../canvas/media/coffito-fold.svg" alt="" width="34" height="34"><span aria-hidden="true">Coffito</span></a></div>
+      <nav class="footer-nav" aria-label="Разделы Coffito">
+        <div class="footer-group">
+          <h2>Бренд</h2>
+          <a href="../index.html#story">О Coffito</a>
+          <a href="../index.html#brew">Из чего складывается вкус</a>
+          <a href="../index.html#reviews">Отзывы</a>
+          <a href="../index.html#profile">Найти свой вкус</a>
+        </div>
+        <div class="footer-group">
+          <h2>Линейка</h2>
+          <a href="../coffee/index.html">Весь кофе</a>
+          <a href="../coffee/cacao/index.html">Какао и орех</a>
+          <a href="../coffee/berries/index.html">Ягоды и цветы</a>
+          <a href="../coffee/citrus/index.html">Цитрус и чай</a>
+        </div>
+      </nav>
+    </div>
+  </div>
+</footer>
+  </div>
+  <button class="back-top" type="button" aria-label="Вернуться наверх"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
+  <dialog class="nav-panel" id="site-menu" aria-labelledby="menu-title">
+  <div class="nav-head"><h2 id="menu-title">Меню</h2><button type="button" class="icon-button nav-close" aria-label="Закрыть меню">×</button></div>
+  <nav aria-label="Основная навигация">
+    <a href="../index.html" style="--i:0"><span>Главная</span><small aria-hidden="true">01</small></a>
+    <a href="../coffee/index.html" style="--i:1" aria-current="page"><span>Весь кофе</span><small aria-hidden="true">02</small></a>
+    <a href="../index.html#story" style="--i:2"><span>О Coffito</span><small aria-hidden="true">03</small></a>
+    <a href="../index.html#profile" style="--i:3"><span>Найти свой вкус</span><small aria-hidden="true">04</small></a>
+  </nav>
+  <a href="../index.html#profile" class="button button-dark nav-cta">Подобрать кофе</a>
+</dialog>
+  <dialog class="cart-panel" id="site-cart" aria-labelledby="cart-title">
+    <div class="cart-head"><h2 id="cart-title">Корзина</h2><button class="icon-button cart-close" type="button" aria-label="Закрыть корзину">×</button></div>
+    <div class="cart-empty" data-cart-empty><span class="cart-empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 9h18l-2.2 10.5H5.2L3 9ZM8 9l3-5m5 5-3-5m-3 9v3m4-3v3"/></svg></span><p id="cart-empty-message">Корзина пока пуста.</p><a class="button button-dark" href="../coffee/index.html" aria-describedby="cart-empty-message">Выбрать кофе</a></div>
+    <ul class="cart-items" data-cart-items hidden></ul>
+    <div class="cart-summary" data-cart-summary hidden>
+      <p>Всего упаковок <strong data-cart-total>0</strong></p>
+      <button class="button button-dark cart-continue" type="button">Продолжить просмотр</button>
+      <button class="cart-clear" type="button">Очистить корзину</button>
+    </div>
+  </dialog>
+  <span class="sr-only" role="status" data-cart-status></span>
+  <aside class="cart-toast" popover="manual" aria-label="Уведомление корзины" hidden>
+    <div class="cart-toast-copy"><strong>Добавлено в корзину</strong><p data-toast-item></p></div>
+    <button class="button button-dark cart-toast-open" type="button" aria-haspopup="dialog" aria-controls="site-cart">Открыть корзину</button>
+    <button class="cart-toast-close" type="button" aria-label="Закрыть уведомление">×</button>
+  </aside>
+  <template id="cart-item"><li class="cart-item">
+    <a class="cart-item-photo" data-cart-photo><img alt="" width="425" height="693"></a>
+    <div>
+      <a class="cart-item-name" data-cart-name></a><p class="cart-item-meta" data-cart-meta></p>
+      <div class="cart-row-actions">
+        <div class="quantity" role="group"><button type="button" data-cart-action="minus">−</button><span data-cart-quantity></span><button type="button" data-cart-action="plus">+</button></div>
+        <button type="button" class="cart-remove" data-cart-action="remove" title="Убрать из корзины"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 10.5v6m4-6v6"/></svg></button>
+      </div>
+    </div>
+  </li></template>
+  <script type="application/json" id="cart-catalog">[{"slug":"cacao","name":"Какао и орех","tone":"oat","notes":"Какао · фундук","image":"../canvas/media/coffito-oat.webp","href":"../coffee/cacao/index.html"},{"slug":"berries","name":"Ягоды и цветы","tone":"clay","notes":"Смородина · жасмин","image":"../canvas/media/coffito-clay.webp","href":"../coffee/berries/index.html"},{"slug":"citrus","name":"Цитрус и чай","tone":"olive","notes":"Апельсин · чёрный чай","image":"../canvas/media/coffito-olive.webp","href":"../coffee/citrus/index.html"}]</script>
+</body>
+</html>

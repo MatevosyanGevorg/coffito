@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Четыре знака Coffito</title>
+  <link rel="stylesheet" href="../engine/reader.css">
+  <style>
+    .document { max-width: 1060px; }
+    .options { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 26px 18px; }
+    .option h2 { margin: 14px 0 5px; font-size: 20px; }
+    .option p { margin: 0; }
+    .specimen { display: grid; grid-template-rows: 1fr auto; min-height: 202px; padding: 20px; border: 1px solid #5a4336; border-radius: 10px; background: #33221a; color: #f6e7d0; }
+    .lockup { display: flex; align-items: center; justify-content: center; gap: 10px; min-width: 0; }
+    .lockup img { width: clamp(42px, 13vw, 78px); flex-shrink: 0; }
+    .wordmark { font: 500 clamp(29px, 6vw, 59px)/1 Georgia, serif; letter-spacing: -.055em; }
+    .sizes { display: flex; align-items: end; justify-content: center; gap: 18px; padding-top: 12px; border-top: 1px solid currentColor; }
+    .sizes span { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; }
+    .sizes img, .lockup img { border-radius: 0; }
+    .controls { border: 0; padding: 0; margin: 0 0 20px; }
+    .controls legend { margin-bottom: 6px; }
+    .controls label { display: inline-flex; align-items: center; gap: 7px; margin-right: 15px; min-height: 32px; cursor: pointer; }
+    input { accent-color: #e5c49a; }
+    .document:has(#light:checked) .specimen { background: #f6e7d0; color: #33221a; }
+    .document:has(#light:checked) .specimen img { filter: brightness(0) saturate(100%) invert(13%) sepia(23%) saturate(1021%) hue-rotate(339deg) brightness(94%) contrast(91%); }
+    @media(max-width: 575px) { .options { grid-template-columns: 1fr; } .specimen { min-height: 168px; } }
+  </style>
+</head>
+<body>
+<article class="document">
+  <h1>Четыре знака Coffito</h1>
+  <p>Выбран вариант <strong>Б. Складка</strong>. На этой доске остались все четыре эскиза и их сравнение в размерах 16 и 24 px.</p>
+  <fieldset class="controls">
+    <legend>Фон образцов</legend>
+    <label><input id="dark" type="radio" name="ground" checked> Тёмный</label>
+    <label><input id="light" type="radio" name="ground"> Светлый</label>
+  </fieldset>
+  <div class="options">
+    <section class="option" aria-labelledby="option-cut">
+      <div class="specimen">
+        <div class="lockup"><img src="../media/coffito-cut.svg" alt=""><span class="wordmark">Coffito</span></div>
+        <div class="sizes">
+          <span><img src="../media/coffito-cut.svg" alt="" width="16" height="16">16 px</span>
+          <span><img src="../media/coffito-cut.svg" alt="" width="24" height="24">24 px</span>
+        </div>
+      </div>
+      <h2 id="option-cut">А. Разрез</h2>
+      <p>Диагональный надрез. Вытянутый силуэт даёт знаку направление.</p>
+    </section>
+    <section class="option" aria-labelledby="option-fold">
+      <div class="specimen">
+        <div class="lockup"><img src="../media/coffito-fold.svg" alt=""><span class="wordmark">Coffito</span></div>
+        <div class="sizes">
+          <span><img src="../media/coffito-fold.svg" alt="" width="16" height="16">16 px</span>
+          <span><img src="../media/coffito-fold.svg" alt="" width="24" height="24">24 px</span>
+        </div>
+      </div>
+      <h2 id="option-fold">Б. Складка · выбран</h2>
+      <p>Вертикальное зерно с изогнутой бороздой. Компактный силуэт удобно ставить рядом с названием.</p>
+    </section>
+    <section class="option" aria-labelledby="option-contour">
+      <div class="specimen">
+        <div class="lockup"><img src="../media/coffito-contour.svg" alt=""><span class="wordmark">Coffito</span></div>
+        <div class="sizes">
+          <span><img src="../media/coffito-contour.svg" alt="" width="16" height="16">16 px</span>
+          <span><img src="../media/coffito-contour.svg" alt="" width="24" height="24">24 px</span>
+        </div>
+      </div>
+      <h2 id="option-contour">В. Контур</h2>
+      <p>Одна линия очерчивает лёгкий силуэт, другая показывает борозду.</p>
+    </section>
+    <section class="option" aria-labelledby="option-light">
+      <div class="specimen">
+        <div class="lockup"><img src="../media/coffito-light.svg" alt=""><span class="wordmark">Coffito</span></div>
+        <div class="sizes">
+          <span><img src="../media/coffito-light.svg" alt="" width="16" height="16">16 px</span>
+          <span><img src="../media/coffito-light.svg" alt="" width="24" height="24">24 px</span>
+        </div>
+      </div>
+      <h2 id="option-light">Г. Просвет</h2>
+      <p>Широкое зерно с открытым просветом. Две части читаются как один силуэт.</p>
+    </section>
+  </div>
+</article>
+</body>
+</html>
