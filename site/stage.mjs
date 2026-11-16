@@ -15,6 +15,7 @@ for (const file of [...pages, styles]) {
   const source = await readFile(join(root, file), 'utf8');
   for (const [path] of source.matchAll(/canvas\/(?:media|docs\/studio-fonts|engine\/fonts)\/[a-z0-9_.-]+/gi)) {
     publicFiles.add(path);
+    if (path.endsWith('.woff2')) publicFiles.add(join(dirname(path), 'OFL.txt'));
   }
 }
 
